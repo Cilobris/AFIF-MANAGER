@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AFIF MANAGER</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="AFIF.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>AFIF MANAGER</h1>
+        <div class="subtitle">Football Management Simulation</div>
+        <div id="team-name-display"></div>
+      </header>
+
+      <div id="setup-screen" class="screen active">
+        <h2>Bienvenue</h2>
+        <p style="color: var(--text-dim); font-size: 0.9rem">
+          Entrez le nom de votre équipe pour commencer
+        </p>
+        <input
+          id="team-name-input"
+          type="text"
+          placeholder="Nom de votre équipe..."
+          maxlength="30"
+        />
+        <button class="btn btn-gold" onclick="startGame()">⚽ Commencer</button>
+      </div>
+
+      <div id="main-menu" class="screen">
+        <div class="menu-grid">
+          <div class="menu-card" onclick="showScreen('gestion-screen')">
+            <div class="icon">🗂️</div>
+            <div class="label">Gérer</div>
+            <div class="desc">Joueurs, équipe, historique</div>
+          </div>
+          <div class="menu-card" onclick="showScreen('match-screen')">
+            <div class="icon">⚽</div>
+            <div class="label">Match</div>
+            <div class="desc">Affronter l'adversaire</div>
+          </div>
+          <div class="menu-card" onclick="launchTraining()">
+            <div class="icon">🏃</div>
+            <div class="label">Entrainement</div>
+            <div class="desc">Améliorer vos joueurs</div>
+          </div>
+          <div
+            class="menu-card"
+            onclick="confirmQuit()"
+            style="border-color: rgba(192, 57, 43, 0.3)"
+          >
+            <div class="icon">🚪</div>
+            <div class="label">Quitter</div>
+            <div class="desc">Fermer le jeu</div>
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 28px;
+            background: var(--dark3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+          "
+        >
+          <div>
+            <span
+              style="
+                color: var(--text-dim);
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+              "
+              >NIVEAU</span
+            ><br />
+            <span
+              style="
+                font-family: &quot;Bebas Neue&quot;, cursive;
+                font-size: 1.6rem;
+                color: var(--gold);
+              "
+              id="display-level"
+              >1</span
+            >
+          </div>
+          <div>
+            <span
+              style="
+                color: var(--text-dim);
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+              "
+              >VICTOIRES</span
+            ><br />
+            <span
+              style="
+                font-family: &quot;Bebas Neue&quot;, cursive;
+                font-size: 1.6rem;
+                color: #4cd987;
+              "
+              id="display-wins"
+              >0</span
+            >
+          </div>
+          <div>
+            <span
+              style="
+                color: var(--text-dim);
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+              "
+              >MATCHS</span
+            ><br />
+            <span
+              style="
+                font-family: &quot;Bebas Neue&quot;, cursive;
+                font-size: 1.6rem;
+                color: var(--text);
+              "
+              id="display-matches"
+              >0</span
+            >
+          </div>
+          <div>
+            <span
+              style="
+                color: var(--text-dim);
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+              "
+              >PROCHAINE ÉQUIPE</span
+            ><br />
+            <span
+              style="
+                font-family: &quot;Bebas Neue&quot;, cursive;
+                font-size: 1rem;
+                color: var(--text-dim);
+              "
+              id="display-next"
+              >—</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div id="gestion-screen" class="screen">
+        <div class="back-bar">
+          <button class="btn btn-dark btn-sm" onclick="showScreen('main-menu')">
+            ← Retour
+          </button>
+        </div>
+        <div class="section-title">🗂️ Gestion</div>
+        <div class="menu-grid">
+          <div class="menu-card" onclick="showScreen('players-screen')">
+            <div class="icon">👥</div>
+            <div class="label">Joueurs</div>
+            <div class="desc">Stats de l'effectif</div>
+          </div>
+          <div class="menu-card" onclick="showScreen('equipe-screen')">
+            <div class="icon">🏟️</div>
+            <div class="label">Équipe</div>
+            <div class="desc">Formation & postes</div>
+          </div>
+          <div class="menu-card" onclick="showScreen('history-screen')">
+            <div class="icon">📋</div>
+            <div class="label">Historique</div>
+            <div class="desc">Résultats passés</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="players-screen" class="screen">
+        <div class="back-bar">
+          <button
+            class="btn btn-dark btn-sm"
+            onclick="showScreen('gestion-screen')"
+          >
+            ← Retour
+          </button>
+        </div>
+        <div class="section-title" style="justify-content: space-between;">
+          <span>👥 Joueurs</span>
+          <button class="btn btn-gold btn-sm" onclick="openCreatePlayerModal()">➕ Créer un joueur</button>
+        </div>
+        <table class="players-table" id="players-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Poste</th>
+              <th>Vitesse</th>
+              <th>Endurance</th>
+              <th>Force</th>
+              <th>Technique</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="players-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="equipe-screen" class="screen">
+        <div class="back-bar">
+          <button
+            class="btn btn-dark btn-sm"
+            onclick="showScreen('gestion-screen')"
+          >
+            ← Retour
+          </button>
+        </div>
+        <div class="section-title">🏟️ Équipe</div>
+        <p
+          style="
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+          "
+        >
+          Cliquez sur un joueur pour l'échanger avec un autre.
+        </p>
+        <div class="pitch-container">
+          <div class="pitch" id="pitch">
+            <div class="pitch-goal"></div>
+            <div class="pitch-arc"></div>
+            <div class="pitch-midline"></div>
+          </div>
+          <div class="bench-list">
+            <h3>Remplaçants</h3>
+            <div id="bench"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="history-screen" class="screen">
+        <div class="back-bar">
+          <button
+            class="btn btn-dark btn-sm"
+            onclick="showScreen('gestion-screen')"
+          >
+            ← Retour
+          </button>
+        </div>
+        <div class="section-title">📋 Historique des matchs</div>
+        <div id="history-list"></div>
+      </div>
+
+      <div id="match-screen" class="screen">
+        <div class="back-bar">
+          <button class="btn btn-dark btn-sm" onclick="showScreen('main-menu')">
+            ← Retour
+          </button>
+        </div>
+        <div class="section-title">⚽ Match</div>
+        <div class="match-area" id="match-area">
+          <div id="injured-warning" style="display: none" class="injury-notice">
+            ⚠️ <strong>Joueurs blessés titulaires !</strong> Changez-les dans
+            l'onglet Équipe avant de jouer.
+          </div>
+          <div id="match-pre">
+            <div class="level-badge" id="match-level-badge">NIVEAU 1</div>
+            <div class="match-teams">
+              <div class="team">
+                <div id="pre-your-team">Votre équipe</div>
+                <div
+                  style="
+                    font-size: 0.8rem;
+                    color: var(--text-dim);
+                    font-family: &quot;Barlow&quot;, sans-serif;
+                    font-weight: 300;
+                    margin-top: 4px;
+                  "
+                >
+                  MOY:
+                  <span id="pre-avg-you" style="color: var(--gold)">—</span>
+                </div>
+              </div>
+              <div class="vs">VS</div>
+              <div class="team">
+                <div id="pre-adv-team">Adversaire</div>
+                <div
+                  style="
+                    font-size: 0.8rem;
+                    color: var(--text-dim);
+                    font-family: &quot;Barlow&quot;, sans-serif;
+                    font-weight: 300;
+                    margin-top: 4px;
+                  "
+                >
+                  MOY:
+                  <span id="pre-avg-adv" style="color: var(--gold)">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="text-center">
+              <button class="btn btn-gold" onclick="launchMatch()">
+                🚀 Lancer le match
+              </button>
+            </div>
+          </div>
+          <div id="match-result" style="display: none">
+            <div id="result-banner" class="match-result-banner"></div>
+            <div class="match-teams">
+              <div class="team"><div id="res-your-team"></div></div>
+              <div class="vs"><div class="score" id="res-score"></div></div>
+              <div class="team"><div id="res-adv-team"></div></div>
+            </div>
+            <div
+              id="injury-report"
+              class="injury-notice"
+              style="display: none; margin-bottom: 12px"
+            ></div>
+            <div class="text-center gap-8" style="justify-content: center">
+              <button class="btn btn-primary" onclick="showScreen('main-menu')">
+                Menu principal
+              </button>
+              <button class="btn btn-dark" onclick="resetMatchScreen()">
+                Rejouer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="training-screen" class="screen">
+        <div class="back-bar">
+          <button class="btn btn-dark btn-sm" onclick="showScreen('main-menu')">
+            ← Retour
+          </button>
+        </div>
+        <div class="section-title">🏃 Entrainement</div>
+        <div id="training-content"></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="swap-modal">
+      <div class="modal">
+        <h3>Échanger le joueur</h3>
+        <p
+          style="
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 14px;
+          "
+        >
+          Choisissez avec qui l'échanger :
+        </p>
+        <div class="swap-list" id="swap-list"></div>
+        <div class="mt-16">
+          <button class="btn btn-dark btn-sm" onclick="closeSwapModal()">
+            Annuler
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="create-player-modal">
+      <div class="modal">
+        <h3>➕ Créer un joueur</h3>
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 14px;">
+          Entrez le nom du joueur. Ses stats et son poste seront générés aléatoirement.
+        </p>
+        <input
+          id="new-player-name-input"
+          type="text"
+          placeholder="Nom du joueur..."
+          maxlength="30"
+          style="
+            background: var(--dark4);
+            border: 2px solid var(--green);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: 'Barlow', sans-serif;
+            font-size: 1rem;
+            padding: 10px 14px;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 16px;
+          "
+          onkeydown="if(event.key==='Enter') confirmCreatePlayer()"
+        />
+        <div class="gap-8">
+          <button class="btn btn-gold" onclick="confirmCreatePlayer()">✅ Créer</button>
+          <button class="btn btn-dark btn-sm" onclick="closeCreatePlayerModal()">Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="notif"></div>
+
+    <script src="AFIF.js"></script>
+  </body>
+</html>
